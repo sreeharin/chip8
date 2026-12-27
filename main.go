@@ -9,8 +9,8 @@ func main() {
 
 	path := os.Args[1]
 
-	memory := &Memory{}
-	if err := memory.Load(path); err != nil {
+	memory := NewMemory()
+	if err := memory.LoadROM(path); err != nil {
 		panic(err)
 	}
 }
