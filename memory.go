@@ -1,6 +1,9 @@
 package main
 
-import "os"
+import (
+	"fmt"
+	"os"
+)
 
 const (
 	// starting address from which the program is free to use the rest
@@ -23,7 +26,7 @@ func (m *Memory) LoadROM(path string) error {
 		return err
 	}
 
-	copy(m.Ram[startProgramAddr:], data)
+	n := copy(m.Ram[startProgramAddr-0x1:], data)
 
 	return nil
 }

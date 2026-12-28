@@ -6,19 +6,36 @@ func I00E0() {}
 
 // I00EE is used to return from the subroutine
 // 00EE - RET
-func I00EE() {}
+func (r *Registers) I00EE() {
+	r.PC = r.Stack[r.SP]
+	r.SP--	
+}
 
 // I1nnn is used to jump to location nnn
 // 1nnn - JP addr
-func I1nnn() {}
+func (r *Registers) I1nnn(inst uint8) {
+	// mask := 0x0FF
+	r.PC = inst & 0x0FFF
+}
 
 // I2nnn is used to call subroutine at nnn
 // 2nnn - CALL addr
-func I2nnn() {}
+func (r *Registers) I2nnn(inst uint8) {
+	r.SP++
+	r.Stack[r.SP] = r.PC
+	r.PC = inst & 0x0FFF
+}
 
 // I3xkk is used to skip next instruction if Vx = kk
 // 3xkk - SE Vx, byte
-func I3xkk() {}
+func (r *Registers) I3xkk(inst uint8) {
+	x := inst & 0x0F00
+	kk := inst & 0x00FF
+
+	if r.V[x] == kk {
+		r.PC += 2
+	}
+}
 
 // I4xkk - Skip next instruction if Vx != kk.
 // 4xkk - SNE Vx, byte
