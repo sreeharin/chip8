@@ -9,3 +9,7 @@ type Registers struct {
 	Delay uint8
 	Sound uint8
 }
+
+func NewRegister() *Registers {
+	return &Registers{}
+}
